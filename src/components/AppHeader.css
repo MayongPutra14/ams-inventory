@@ -1,0 +1,108 @@
+
+/* ==========================
+   HEADER
+========================== */
+
+.app-header {
+  height: 76px;
+  padding: 0 28px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+
+/* Page Title */
+
+.header-page-title h1 {
+  font-size: 18px;
+  font-weight: 600;
+  margin: 0;
+}
+
+/* Account */
+
+.header-account {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+
+.header-account-avatar {
+  width: 36px;
+  height: 36px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 50%;
+  background: #EEEEFF;
+  color: var(--brand-indigo);
+}
+
+.header-account-info p {
+  font-size: 12px;
+  font-weight: 600;
+  margin: 0;
+}
+
+.header-account-info span {
+  display: block;
+  margin-top: 3px;
+  font-size: 10px;
+  color: var(--text-secondary);
+}
+
+.header-chevron {
+  color: var(--text-secondary);
+}
+
+/* Mobile Menu Button */
+
+.header-menu-button {
+  display: none;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  color: var(--text-primary);
+}
+
+/* ==========================
+   RESPONSIVE HEADER
+========================== */
+
+@media (max-width: 768px) {
+  .header-menu-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .app-header {
+    padding: 0 16px;
+    gap: 12px;
+  }
+
+  .header-page-title {
+    flex: 1;
+  }
+
+  .header-account-info,
+  .header-chevron {
+    display: none;
+  }
+}
+
+@media (max-width: 400px) {
+  .app-header {
+    height: 64px;
+  }
+
+  .header-page-title h1 {
+    font-size: 15px;
+  }
+}
