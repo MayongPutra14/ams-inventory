@@ -1,3 +1,4 @@
+
 import { useState } from "react";
 
 import AppSidebar from "../components/AppSidebar";
@@ -15,6 +16,10 @@ import HourlyProduction, {
   initialProductionReports,
 } from "../pages/production/hourly/HourlyProduction";
 
+import DailyProduction from "../pages/production/daily/DailyProduction";
+
+import MonthlyTarget from "../pages/production/monthly-target/MonthlyTarget";
+
 import "./MainLayout.css";
 
 function MainLayout() {
@@ -23,9 +28,12 @@ function MainLayout() {
 
   const [employees, setEmployees] = useState(initialEmployees);
   const [attendance, setAttendance] = useState({});
+
   const [productionReports, setProductionReports] = useState(
     initialProductionReports
   );
+
+  const [dailyProductionReports, setDailyProductionReports] = useState([]);
 
   const handleNavigate = (page) => {
     setActivePage(page);
@@ -88,10 +96,25 @@ function MainLayout() {
             />
           )}
 
+          {activePage === "Laporan Produksi Harian" && (
+            <DailyProduction
+              reports={dailyProductionReports}
+              setReports={setDailyProductionReports}
+            />
+          )}
+
+          {activePage === "Target Produksi Bulanan" && (
+            <MonthlyTarget
+              reports={dailyProductionReports}
+            />
+          )}
+
           {activePage !== "Dashboard" &&
             activePage !== "Data Karyawan" &&
             activePage !== "Absensi Harian" &&
-            activePage !== "Laporan Produksi Per Jam" && (
+            activePage !== "Laporan Produksi Per Jam" &&
+            activePage !== "Laporan Produksi Harian" &&
+            activePage !== "Target Produksi Bulanan" && (
               <section className="page-placeholder">
                 <h2>{activePage}</h2>
                 <p>
