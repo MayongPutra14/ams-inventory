@@ -20,7 +20,6 @@ import DailyProduction from "../pages/production/daily/DailyProduction";
 
 import MonthlyTarget from "../pages/production/monthly-target/MonthlyTarget";
 
-import "./MainLayout.css";
 
 function MainLayout() {
   const [activePage, setActivePage] = useState("Dashboard");

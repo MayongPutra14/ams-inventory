@@ -13,7 +13,6 @@ import {
   UserCheck,
   UserMinus,
 } from "lucide-react";
-import "./Employees.css";
 
 const divisionProcesses = {
   Manual: ["Lipat", "Lem Bottom", "Typing", "QC"],

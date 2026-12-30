@@ -6,7 +6,6 @@ import {
   UserRound,
   LogOut,
 } from "lucide-react";
-import "./AppHeader.css";
 
 function AppHeader({ title, onMenuClick }) {
   const [accountOpen, setAccountOpen] = useState(false);

@@ -13,7 +13,6 @@ import {
   AlertCircle,
 } from "lucide-react";
 
-import "./Attendance.css";
 
 const periods = [
   "Harian",

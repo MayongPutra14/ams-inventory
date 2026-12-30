@@ -18,7 +18,6 @@ import {
 } from "lucide-react";
 
 import logo from "../assets/images/ams-logo.webp";
-import "./AppSidebar.css";
 
 const menuGroups = [
   {

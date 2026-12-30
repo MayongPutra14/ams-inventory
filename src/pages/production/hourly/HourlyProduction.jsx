@@ -17,7 +17,6 @@ import {
   Users,
   Layers3,
 } from "lucide-react";
-import "./HourlyProduction.css";
 
 const divisions = {
   Manual: ["Lipat", "Lem Bottom", "Typing", "QC"],
