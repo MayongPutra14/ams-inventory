@@ -1,0 +1,99 @@
+
+/* ==========================
+   MAIN LAYOUT
+========================== */
+
+.app-layout {
+  min-height: 100vh;
+  background: var(--background);
+}
+
+.app-main {
+  min-height: 100vh;
+  margin-left: 260px;
+}
+
+/* ==========================
+   PAGE CONTENT
+========================== */
+
+.app-content {
+  width: 98%;
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: 28px 24px;
+}
+
+.page-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.page-heading h2 {
+  font-size: 21px;
+  font-weight: 600;
+  margin: 0 0 6px;
+}
+
+.page-heading p {
+  margin: 0;
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.page-placeholder {
+  min-height: 250px;
+  padding: 28px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.page-placeholder h3 {
+  font-size: 16px;
+  margin: 0 0 8px;
+}
+
+.page-placeholder p {
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+/* ==========================
+   MOBILE SIDEBAR OVERLAY
+========================== */
+
+.sidebar-overlay {
+  display: none;
+}
+
+/* ==========================
+   RESPONSIVE LAYOUT
+========================== */
+
+@media (max-width: 768px) {
+  .app-main {
+    margin-left: 0;
+  }
+
+  .sidebar-overlay {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 90;
+    background: rgba(15,23,42,.45);
+  }
+
+  .app-content {
+    width: 95%;
+    padding: 24px 0;
+  }
+}
+
+@media (max-width: 400px) {
+  .page-heading h2 {
+    font-size: 18px;
+  }
+}
