@@ -1,17 +1,15 @@
-
-import { useState } from "react";
-
-import Login from "./pages/login/Login";
-import MainLayout from "./layout/MainLayout";
+import { BrowserRouter } from "react-router";
+import { AuthProvider } from "@/context/AuthContext";
+import { AppRoutes } from "@/routes/AppRoutes";
 
 function App() {
-  const [isAuthenticated, setIsAuthenticated] = useState(false);
-
-  if (!isAuthenticated) {
-    return <Login onLoginSuccess={() => setIsAuthenticated(true)} />;
-  }
-
-  return <MainLayout />;
+  return (
+    <BrowserRouter>
+      <AuthProvider>
+        <AppRoutes />
+      </AuthProvider>
+    </BrowserRouter>
+  );
 }
 
 export default App;

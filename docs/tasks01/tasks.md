@@ -64,29 +64,29 @@
 - [x] Ensure all interactive components have hover/focus/active/disabled/loading states, accessible labels for icon-only controls, keyboard operability, and status not conveyed by color alone.
 
 ### 0.4 API Client & Per-Module Service Layer — Mockup: Available (API contract)
-- [ ] Create `src/services/apiClient.js` using `axios` with base URL `/api/v1`; attach `Authorization: Bearer <token>` from the auth session; normalize success/error envelopes; expose `status`, `message`, `code`, `errors`, and HTTP status on thrown errors.
-- [ ] Handle global `401 UNAUTHORIZED` by clearing the session and redirecting to `/login`; preserve Indonesian `message` and `data.errors[].field/message` for inline form errors; support query params and paginated responses.
-- [ ] Add a safe binary download helper for PDF/XLSX responses that checks `response.ok` and `Content-Type`, parses JSON error envelopes, and reads `Content-Disposition` for the filename.
-- [ ] Create per-module service modules matching the API document: `authService.js`, `dashboardService.js`, `employeeService.js`, `attendanceService.js`, `masterDataService.js`, `productionService.js`, `inventoryService.js`, `deliveryNoteService.js`, `repairService.js`, `stockOpnameService.js`, `stockImpactService.js`, and `reportService.js`.
-- [ ] Keep service functions thin and typed by convention (e.g. `listEmployees(params)`, `createEmployee(payload)`, `getAttendanceSheet(date)`), matching exact paths, methods, request fields, query names, and response envelopes from `docs/integration/api-documentation-v1.md`.
-- [ ] Ensure UI components and feature hooks never import `axios` or hard-code API paths; only service modules call `apiClient`.
+- [x] Create `src/services/apiClient.js` using `axios` with base URL `/api/v1`; attach `Authorization: Bearer <token>` from the auth session; normalize success/error envelopes; expose `status`, `message`, `code`, `errors`, and HTTP status on thrown errors.
+- [x] Handle global `401 UNAUTHORIZED` by clearing the session and redirecting to `/login`; preserve Indonesian `message` and `data.errors[].field/message` for inline form errors; support query params and paginated responses.
+- [x] Add a safe binary download helper for PDF/XLSX responses that checks `response.ok` and `Content-Type`, parses JSON error envelopes, and reads `Content-Disposition` for the filename.
+- [x] Create per-module service modules matching the API document: `authService.js`, `dashboardService.js`, `employeeService.js`, `attendanceService.js`, `masterDataService.js`, `productionService.js`, `inventoryService.js`, `deliveryNoteService.js`, `repairService.js`, `stockOpnameService.js`, `stockImpactService.js`, and `reportService.js`.
+- [x] Keep service functions thin and typed by convention (e.g. `listEmployees(params)`, `createEmployee(payload)`, `getAttendanceSheet(date)`), matching exact paths, methods, request fields, query names, and response envelopes from `docs/integration/api-documentation-v1.md`.
+- [x] Ensure UI components and feature hooks never import `axios` or hard-code API paths; only service modules call `apiClient`.
 
 ### 0.5 Auth Context, Route Guard & App Shell — Mockup: Available (01login, 02dashboard)
-- [ ] Create `src/context/AuthContext.jsx`: expose `user`, `token`, `isAuthenticated`, `isLoading`, `signIn`, and `signOut`; persist session token/user with a single storage convention; restore/verify the session via `GET /api/v1/auth/me`; clear session on logout or `401`.
-- [ ] Create `src/routes/ProtectedRoute.jsx`: show a shared skeleton loading state while restoring the session, redirect unauthenticated users to `/login`, and redirect authenticated users away from `/login`.
-- [ ] Replace the existing `src/layout/MainLayout.jsx` + CSS with `src/layout/AppLayout.jsx`; refactor/reuse `AppSidebar.jsx` and `AppHeader.jsx` into Tailwind and shared primitives, keeping only layout concerns.
-- [ ] Implement the responsive shell from `docs/DESIGN.md` §7: fixed desktop sidebar, collapsible icon rail for tablet, drawer navigation for mobile, minimal header with page context and Super Admin profile/logout, and the 98%/95% content container.
-- [ ] Sidebar: use the PT AMS logo from the existing asset, grouped navigation for Dashboard, Employees, Attendance, Production (Hourly, Daily, Monthly Targets), Inventory, Delivery Notes, Master Data, and Reports; active-route styling in brand indigo.
-- [ ] Header: mobile menu trigger, current page/section context, Super Admin profile/menu, logout action, and responsive behavior with no horizontal overflow.
-- [ ] Implement app-level loading with shared skeletons, error with shared `ErrorState`, and not-found states.
+- [x] Create `src/context/AuthContext.jsx`: expose `user`, `token`, `isAuthenticated`, `isLoading`, `signIn`, and `signOut`; persist session token/user with a single storage convention; restore/verify the session via `GET /api/v1/auth/me`; clear session on logout or `401`.
+- [x] Create `src/routes/ProtectedRoute.jsx`: show a shared skeleton loading state while restoring the session, redirect unauthenticated users to `/login`, and redirect authenticated users away from `/login`.
+- [x] Replace the existing `src/layout/MainLayout.jsx` + CSS with `src/layout/AppLayout.jsx`; refactor/reuse `AppSidebar.jsx` and `AppHeader.jsx` into Tailwind and shared primitives, keeping only layout concerns.
+- [x] Implement the responsive shell from `docs/DESIGN.md` §7: fixed desktop sidebar, collapsible icon rail for tablet, drawer navigation for mobile, minimal header with page context and Super Admin profile/logout, and the 98%/95% content container.
+- [x] Sidebar: use the PT AMS logo from the existing asset, grouped navigation for Dashboard, Employees, Attendance, Production (Hourly, Daily, Monthly Targets), Inventory, Delivery Notes, Master Data, and Reports; active-route styling in brand indigo.
+- [x] Header: mobile menu trigger, current page/section context, Super Admin profile/menu, logout action, and responsive behavior with no horizontal overflow.
+- [x] Implement app-level loading with shared skeletons, error with shared `ErrorState`, and not-found states.
 
 ### 0.6 Routing-First Architecture & Feature Skeleton — Mockup: Available
-- [ ] Replace the manual `isAuthenticated` switch in `src/App.jsx` with `react-router` route configuration using `ProtectedRoute` and `AppLayout`; redirect `/` to `/dashboard`.
-- [ ] Register routes before feature UI work: `/login`, `/dashboard`, `/employees`, `/employees/:id`, `/attendance`, `/production/hourly`, `/production/hourly/new`, `/production/hourly/:id`, `/production/daily`, `/production/daily/new`, `/production/daily/:id`, `/production/targets`, `/production/targets/:id`, `/inventory/incoming`, `/inventory/outgoing`, `/inventory/returns`, `/inventory/items`, `/inventory/menus-lots`, `/inventory/repair`, `/inventory/stock-opname`, `/delivery-notes/hwi`, `/delivery-notes/ams`, `/master-data`, `/reports`.
-- [ ] Add route-level placeholder pages for `Mockup: Pending` routes clearly marked as awaiting mockup (no invented full layouts).
-- [ ] Create feature folders under `src/pages/` (`login/`, `dashboard/`, `employee-attendance/`, `production/`, `inventory/`, `delivery-notes/`, `master-data/`, `reports/`) and shared folders `src/services/`, `src/routes/`, `src/context/`, `src/hooks/`, `src/utils/`.
-- [ ] Remove local initial data arrays and lifted domain state from `MainLayout`/`App`; each routed feature page owns its service-backed data and loading/empty/error states using shared feedback components.
-- [ ] Verify no legacy stylesheet imports remain and no local fixture/adaptor layer is introduced; all API data flows through `src/services/`.
+- [x] Replace the manual `isAuthenticated` switch in `src/App.jsx` with `react-router` route configuration using `ProtectedRoute` and `AppLayout`; redirect `/` to `/dashboard`.
+- [x] Register routes before feature UI work: `/login`, `/dashboard`, `/employees`, `/employees/:id`, `/attendance`, `/production/hourly`, `/production/hourly/new`, `/production/hourly/:id`, `/production/daily`, `/production/daily/new`, `/production/daily/:id`, `/production/targets`, `/production/targets/:id`, `/inventory/incoming`, `/inventory/outgoing`, `/inventory/returns`, `/inventory/items`, `/inventory/menus-lots`, `/inventory/repair`, `/inventory/stock-opname`, `/delivery-notes/hwi`, `/delivery-notes/ams`, `/master-data`, `/reports`.
+- [x] Add route-level placeholder pages for `Mockup: Pending` routes clearly marked as awaiting mockup (no invented full layouts).
+- [x] Create feature folders under `src/pages/` (`login/`, `dashboard/`, `employee-attendance/`, `production/`, `inventory/`, `delivery-notes/`, `master-data/`, `reports/`) and shared folders `src/services/`, `src/routes/`, `src/context/`, `src/hooks/`, `src/utils/`.
+- [x] Remove local initial data arrays and lifted domain state from `MainLayout`/`App`; each routed feature page owns its service-backed data and loading/empty/error states using shared feedback components.
+- [x] Verify no legacy stylesheet imports remain and no local fixture/adaptor layer is introduced; all API data flows through `src/services/`.
 
 ---
 
