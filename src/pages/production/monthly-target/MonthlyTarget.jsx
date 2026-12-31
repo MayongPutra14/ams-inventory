@@ -4,7 +4,6 @@ import {
   Save, Trash2, ChevronRight, TrendingUp, Target, CheckCircle2,
   AlertCircle, Clock3,
 } from "lucide-react";
-import "./MonthlyTarget.css";
 
 const DIVISIONS = ["Manual", "Setting Inner"];
 const MENUS = [

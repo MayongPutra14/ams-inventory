@@ -1,143 +1,118 @@
-
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
+import { useLocation } from "react-router";
 import {
-  Menu,
-  ChevronDown,
-  UserRound,
-  LogOut,
-} from "lucide-react";
-import "./AppHeader.css";
+  IconChevronDown,
+  IconLogOut,
+  IconMenu,
+  IconPanelLeftClose,
+  IconPanelLeftOpen,
+  IconUserRound,
+} from "@/components/icons";
+import { useAuth } from "@/context/AuthContext";
+import { getPageTitle } from "@/layout/appNavigation";
+import { Dropdown, DropdownContent, DropdownItem, DropdownTrigger } from "@/components/ui/Dropdown";
+import { ConfirmationDialog } from "@/components/ui/ConfirmationDialog";
+import { cn } from "@/utils/cn";
 
-function AppHeader({ title, onMenuClick }) {
+/** Minimal header: mobile menu trigger, collapse toggle, page title, account menu. */
+function AppHeader({ onMenuClick, collapsed, onToggleCollapse }) {
+  const { pathname } = useLocation();
+  const { user, signOut } = useAuth();
   const [accountOpen, setAccountOpen] = useState(false);
-  const accountRef = useRef(null);
+  const [confirmLogout, setConfirmLogout] = useState(false);
+  const [loggingOut, setLoggingOut] = useState(false);
 
-  // Tutup dropdown ketika klik di luar area akun
-  useEffect(() => {
-    function handleOutsideClick(event) {
-      if (
-        accountRef.current &&
-        !accountRef.current.contains(event.target)
-      ) {
-        setAccountOpen(false);
-      }
-    }
+  const displayName = user?.name || "Super Admin";
+  const displayEmail = user?.email || "";
 
-    function handleEscape(event) {
-      if (event.key === "Escape") {
-        setAccountOpen(false);
-      }
-    }
-
-    document.addEventListener("mousedown", handleOutsideClick);
-    document.addEventListener("keydown", handleEscape);
-
-    return () => {
-      document.removeEventListener("mousedown", handleOutsideClick);
-      document.removeEventListener("keydown", handleEscape);
-    };
-  }, []);
-
-  // Logout
-  const handleLogout = () => {
-    const confirmed = window.confirm(
-      "Apakah kamu yakin ingin logout dari aplikasi AMS?"
-    );
-
-    if (!confirmed) return;
-
-    // Hapus data sesi login yang umum digunakan
-    const sessionKeys = [
-      "token",
-      "accessToken",
-      "authToken",
-      "user",
-      "currentUser",
-      "isLoggedIn",
-    ];
-
-    sessionKeys.forEach((key) => {
-      localStorage.removeItem(key);
-      sessionStorage.removeItem(key);
-    });
-
-    // Kembali ke halaman login
-    window.location.replace("/login");
+  const handleLogout = async () => {
+    setLoggingOut(true);
+    await signOut();
+    setLoggingOut(false);
+    setConfirmLogout(false);
   };
 
   return (
-    <header className="app-header">
-      {/* Mobile menu */}
-      <button
-        type="button"
-        className="header-menu-button"
-        onClick={onMenuClick}
-        aria-label="Buka menu navigasi"
-      >
-        <Menu size={22} />
-      </button>
-
-      {/* Page title */}
-      <div className="header-page-title">
-        <h1>{title}</h1>
-      </div>
-
-      {/* Account information */}
-      <div className="header-account-wrapper" ref={accountRef}>
+    <>
+      <header className="sticky top-0 z-30 flex items-center gap-2 border-b border-border bg-surface px-4 py-3">
         <button
           type="button"
-          className={`header-account ${
-            accountOpen ? "account-active" : ""
-          }`}
-          onClick={() => setAccountOpen((prev) => !prev)}
-          aria-expanded={accountOpen}
-          aria-label="Menu akun Super Admin"
+          onClick={onMenuClick}
+          aria-label="Buka menu navigasi"
+          className="inline-flex h-9 w-9 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring md:hidden"
         >
-          <div className="header-account-avatar">
-            <UserRound size={19} />
-          </div>
-
-          <div className="header-account-info">
-            <p>Super Admin</p>
-            <span>admin@ptams.co.id</span>
-          </div>
-
-          <ChevronDown
-            size={16}
-            className={`header-chevron ${
-              accountOpen ? "header-chevron-open" : ""
-            }`}
-          />
+          <IconMenu className="h-5 w-5" aria-hidden="true" />
+        </button>
+        <button
+          type="button"
+          onClick={onToggleCollapse}
+          aria-label={collapsed ? "Perluas sidebar" : "Ciutkan sidebar"}
+          aria-expanded={!collapsed}
+          className="hidden h-9 w-9 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring md:inline-flex"
+        >
+          {collapsed ? (
+            <IconPanelLeftOpen className="h-5 w-5" aria-hidden="true" />
+          ) : (
+            <IconPanelLeftClose className="h-5 w-5" aria-hidden="true" />
+          )}
         </button>
 
-        {/* Dropdown */}
-        {accountOpen && (
-          <div className="header-account-dropdown">
-            <div className="header-dropdown-info">
-              <div className="header-dropdown-avatar">
-                <UserRound size={20} />
-              </div>
+        <h1 className="min-w-0 flex-1 truncate text-base font-semibold text-foreground">
+          {getPageTitle(pathname)}
+        </h1>
 
-              <div>
-                <strong>Super Admin</strong>
-                <span>admin@ptams.co.id</span>
-              </div>
-            </div>
-
-            <div className="header-dropdown-divider" />
-
+        <Dropdown open={accountOpen} onOpenChange={setAccountOpen}>
+          <DropdownTrigger>
             <button
               type="button"
-              className="header-logout-button"
-              onClick={handleLogout}
+              aria-expanded={accountOpen}
+              aria-label="Menu akun Super Admin"
+              className="flex items-center gap-2 rounded-md px-2 py-1.5 transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
-              <LogOut size={17} />
-              <span>Logout</span>
+              <span className="flex h-8 w-8 items-center justify-center rounded-full bg-primary/10 text-primary">
+                <IconUserRound className="h-4 w-4" aria-hidden="true" />
+              </span>
+              <span className="hidden text-left sm:block">
+                <span className="block text-sm leading-tight font-medium text-foreground">{displayName}</span>
+                {displayEmail ? (
+                  <span className="block text-xs leading-tight text-muted-foreground">{displayEmail}</span>
+                ) : null}
+              </span>
+              <IconChevronDown
+                className={cn("h-4 w-4 text-muted-foreground transition-transform duration-150", accountOpen && "rotate-180")}
+                aria-hidden="true"
+              />
             </button>
-          </div>
-        )}
-      </div>
-    </header>
+          </DropdownTrigger>
+          <DropdownContent align="end" className="w-56">
+            <div className="border-b border-border px-3 py-2">
+              <p className="text-sm font-medium text-foreground">{displayName}</p>
+              {displayEmail ? <p className="text-xs text-muted-foreground">{displayEmail}</p> : null}
+              <p className="text-xs text-muted-foreground">Super Admin</p>
+            </div>
+            <DropdownItem
+              onSelect={() => {
+                setAccountOpen(false);
+                setConfirmLogout(true);
+              }}
+            >
+              <IconLogOut className="h-4 w-4" aria-hidden="true" />
+              Logout
+            </DropdownItem>
+          </DropdownContent>
+        </Dropdown>
+      </header>
+
+      <ConfirmationDialog
+        open={confirmLogout}
+        onOpenChange={setConfirmLogout}
+        title="Logout dari aplikasi?"
+        description="Sesi Anda akan diakhiri dan Anda diarahkan kembali ke halaman login."
+        confirmLabel="Ya, logout"
+        loading={loggingOut}
+        onConfirm={handleLogout}
+      />
+    </>
   );
 }
 

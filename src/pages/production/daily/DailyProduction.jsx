@@ -4,7 +4,6 @@ import {
   FileText, Factory, Package, AlertTriangle, CalendarDays,
   ChevronDown, Trash2, ClipboardList, RefreshCw
 } from "lucide-react";
-import "./DailyProduction.css";
 
 const NG_TYPES = [
   "Sobek", "Lem Kurang", "Printing", "Kontaminasi", "Hotmelt",
