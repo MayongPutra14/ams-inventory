@@ -2,6 +2,7 @@ import { Navigate, Route, Routes } from "react-router";
 import AppLayout from "@/layout/AppLayout";
 import { ProtectedRoute, PublicRoute } from "./ProtectedRoute";
 import { NotFoundPage, RoutePlaceholderPage } from "./RoutePlaceholderPage";
+import { LoginPage } from "@/pages/login/LoginPage";
 
 const placeholder = (title, pending = false) => (
   <RoutePlaceholderPage title={title} pending={pending} />
@@ -13,14 +14,11 @@ export function AppRoutes() {
     <Routes>
       <Route path="/" element={<Navigate to="/dashboard" replace />} />
 
-      {/* Login is refactored in Phase 1; placeholder until then (no fake auth). */}
       <Route
         path="/login"
         element={
           <PublicRoute>
-            <div className="page-container py-6">
-              <RoutePlaceholderPage title="Login" description="Masuk ke Sistem Operasional PT AMS." />
-            </div>
+            <LoginPage />
           </PublicRoute>
         }
       />

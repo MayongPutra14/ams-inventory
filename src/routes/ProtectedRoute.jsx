@@ -43,9 +43,14 @@ export function ProtectedRoute({ children }) {
 /** Guest-only route (e.g. /login): authenticated users go to the dashboard. */
 export function PublicRoute({ children }) {
   const { isAuthenticated, isLoading } = useAuth();
+  const location = useLocation();
 
   if (isLoading) return <AuthLoadingState />;
-  if (isAuthenticated) return <Navigate to="/dashboard" replace />;
+  if (isAuthenticated) {
+    const from = location.state?.from?.pathname;
+    const target = typeof from === "string" && from.startsWith("/") && from !== "/login" ? from : "/dashboard";
+    return <Navigate to={target} replace state={null} />;
+  }
 
   return children;
 }

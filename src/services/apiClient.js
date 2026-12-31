@@ -2,7 +2,14 @@ import axios from "axios";
 import { clearAuthSession, getAuthToken } from "@/utils/authSession";
 
 // Documented base URL (docs/integration/api-documentation-v1.md); overridable via env.
-export const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || "/api/v1";
+// Accepts VITE_API_BASE_URL with or without the "/api/v1" suffix (never doubled).
+function resolveBaseUrl(rawValue) {
+  const trimmed = (rawValue || "").trim().replace(/\/+$/, "");
+  if (!trimmed) return "/api/v1";
+  return trimmed.endsWith("/api/v1") ? trimmed : `${trimmed}/api/v1`;
+}
+
+export const API_BASE_URL = resolveBaseUrl(import.meta.env.VITE_API_BASE_URL);
 
 /** Normalized API error carrying envelope fields plus the HTTP status. */
 export class ApiError extends Error {

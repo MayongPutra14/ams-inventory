@@ -93,18 +93,18 @@
 ## Phase 1 — Authentication & Login
 
 ### 1.1 Refactor Login UI — Mockup: Available (01login)
-- [ ] Rename/refactor the existing `src/pages/login/Login.jsx` into `src/pages/login/LoginPage.jsx`; remove its dependency on `src/styles/login.css` and convert the visual styling to Tailwind v4 + semantic tokens.
-- [ ] Match `docs/01login/pt_ams_login.html`: brand panel/logo using existing assets, `email` + `password` fields (per API contract, not username), show/hide password, submit button, loading and error states, responsive mobile layout.
-- [ ] Reuse shared `Button`, `Input`, and `FormField` components; validate with `react-hook-form` + `zod` + `@hookform/resolvers`; accessible labels and inline errors.
-- [ ] Use shared `Skeleton` for session-restoration/page loading and shared `ErrorState` for page-level auth/network failures with retry; keep inline field errors for validation and use button loading state only for submit progress (not a full-page spinner).
-- [ ] Ensure login failure feedback is clear and not conveyed by color alone; prevent duplicate submissions while loading.
+- [x] Rename/refactor the existing `src/pages/login/Login.jsx` into `src/pages/login/LoginPage.jsx`; remove its dependency on `src/styles/login.css` and convert the visual styling to Tailwind v4 + semantic tokens.
+- [x] Match `docs/01login/pt_ams_login.html`: brand panel/logo using existing assets, `email` + `password` fields (per API contract, not username), show/hide password, submit button, loading and error states, responsive mobile layout.
+- [x] Reuse shared `Button`, `Input`, and `FormField` components; validate with `react-hook-form` + `zod` + `@hookform/resolvers`; accessible labels and inline errors.
+- [x] Use shared `Skeleton` for session-restoration/page loading and shared `ErrorState` for page-level auth/network failures with retry; keep inline field errors for validation and use button loading state only for submit progress (not a full-page spinner).
+- [x] Ensure login failure feedback is clear and not conveyed by color alone; prevent duplicate submissions while loading.
 
 ### 1.2 Backend Login, Session & Access — Mockup: Available (01login)
-- [ ] Integrate `POST /api/v1/auth/login` through `authService.js` with `{ email, password }`; map `400 VALIDATION_ERROR` to field errors and `401 UNAUTHORIZED` to a clear Indonesian form error.
-- [ ] Store the returned `token`, `tokenType`, and `user` in `AuthContext`; persist the session across refresh and verify it with `GET /api/v1/auth/me`.
-- [ ] Integrate `POST /api/v1/auth/logout` for logout; clear local session state and redirect to `/login` even if the server responds with `401`.
-- [ ] Redirect successful login to `/dashboard`; redirect already-authenticated users away from `/login`; keep only the `super_admin` role and do not add register/refresh endpoints or employee login/role management.
-- [ ] Show shared skeleton loading while session/auth state is being restored and shared `ErrorState` (API envelope message + retry) if auth bootstrap fails; never leave a blank screen or rely on a plain spinner.
+- [x] Integrate `POST /api/v1/auth/login` through `authService.js` with `{ email, password }`; map `400 VALIDATION_ERROR` to field errors and `401 UNAUTHORIZED` to a clear Indonesian form error.
+- [x] Store the returned `token`, `tokenType`, and `user` in `AuthContext`; persist the session across refresh and verify it with `GET /api/v1/auth/me`.
+- [x] Integrate `POST /api/v1/auth/logout` for logout; clear local session state and redirect to `/login` even if the server responds with `401`.
+- [x] Redirect successful login to `/dashboard`; redirect already-authenticated users away from `/login`; keep only the `super_admin` role and do not add register/refresh endpoints or employee login/role management.
+- [x] Show shared skeleton loading while session/auth state is being restored and shared `ErrorState` (API envelope message + retry) if auth bootstrap fails; never leave a blank screen or rely on a plain spinner.
 
 ---
 

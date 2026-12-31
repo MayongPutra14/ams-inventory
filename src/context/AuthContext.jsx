@@ -1,6 +1,12 @@
 import { createContext, useCallback, useContext, useEffect, useState } from "react";
 import * as authService from "@/services/authService";
-import { clearAuthSession, getAuthToken, getStoredUser, saveAuthSession } from "@/utils/authSession";
+import {
+  clearAuthSession,
+  getAuthToken,
+  getStoredUser,
+  getTokenType,
+  saveAuthSession,
+} from "@/utils/authSession";
 
 const AuthContext = createContext(null);
 
@@ -8,12 +14,14 @@ const AuthContext = createContext(null);
 export function AuthProvider({ children }) {
   const [user, setUser] = useState(() => getStoredUser());
   const [token, setToken] = useState(() => getAuthToken());
+  const [tokenType, setTokenType] = useState(() => getTokenType());
   const [isLoading, setIsLoading] = useState(() => Boolean(getAuthToken()));
   const [authError, setAuthError] = useState(null);
 
-  const applySession = useCallback(({ token: nextToken, user: nextUser }) => {
-    saveAuthSession({ token: nextToken, user: nextUser });
+  const applySession = useCallback(({ token: nextToken, tokenType: nextTokenType, user: nextUser }) => {
+    saveAuthSession({ token: nextToken, tokenType: nextTokenType, user: nextUser });
     setToken(nextToken ?? null);
+    setTokenType(nextTokenType ?? "Bearer");
     setUser(nextUser ?? null);
     setAuthError(null);
   }, []);
@@ -21,6 +29,7 @@ export function AuthProvider({ children }) {
   const clearSession = useCallback(() => {
     clearAuthSession();
     setToken(null);
+    setTokenType("Bearer");
     setUser(null);
     setAuthError(null);
   }, []);
@@ -35,7 +44,7 @@ export function AuthProvider({ children }) {
     try {
       const envelope = await authService.getMe();
       const restoredUser = envelope?.data?.user ?? null;
-      applySession({ token: storedToken, user: restoredUser ?? getStoredUser() });
+      applySession({ token: storedToken, tokenType: getTokenType(), user: restoredUser ?? getStoredUser() });
     } catch (error) {
       if (error?.httpStatus === 401) {
         // apiClient already cleared storage and redirects to /login.
@@ -58,7 +67,7 @@ export function AuthProvider({ children }) {
     async (credentials) => {
       const envelope = await authService.login(credentials);
       const data = envelope?.data ?? {};
-      applySession({ token: data.token, user: data.user ?? null });
+      applySession({ token: data.token, tokenType: data.tokenType ?? "Bearer", user: data.user ?? null });
       return envelope;
     },
     [applySession],
@@ -77,6 +86,7 @@ export function AuthProvider({ children }) {
   const value = {
     user,
     token,
+    tokenType,
     isAuthenticated: Boolean(token && user),
     isLoading,
     authError,
