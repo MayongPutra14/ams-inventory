@@ -163,6 +163,30 @@
     outline-offset: 2px;
   }
 
+  /* Slim global scrollbars (standard + WebKit) */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--border-strong) transparent;
+  }
+
+  *::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  *::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  *::-webkit-scrollbar-thumb {
+    background-color: var(--border-strong);
+    border-radius: 9999px;
+  }
+
+  *::-webkit-scrollbar-thumb:hover {
+    background-color: var(--text-muted);
+  }
+
   @media (prefers-reduced-motion: reduce) {
     *,
     *::before,
@@ -173,18 +197,47 @@
       transition-duration: 0.01ms !important;
     }
   }
-}
 
-@layer components {
-  /* DESIGN.md section 5.2: 98% desktop / 95% mobile, centered, no global max-width */
-  .page-container {
-    width: 98%;
-    margin-inline: auto;
+  input:-webkit-autofill,
+  input:-webkit-autofill:hover,
+  input:-webkit-autofill:focus,
+  input:-webkit-autofill:active {
+    -webkit-box-shadow: 0 0 0 1000px #121212 inset !important; /* Sesuaikan kode hex dengan warna brand-black kamu */
+    -webkit-text-fill-color: #ffffff !important;
+    caret-color: #ffffff;
+    transition: background-color 5000s ease-in-out 0s;
   }
 
-  @media (max-width: 767px) {
+  @layer components {
+    /* DESIGN.md section 5.2: 98% desktop / 95% mobile, centered, no global max-width */
     .page-container {
-      width: 95%;
+      width: 98%;
+      margin-inline: auto;
+    }
+
+    @media (max-width: 767px) {
+      .page-container {
+        width: 95%;
+      }
+    }
+
+    /* Sidebar scrollbar: slimmer and tinted to blend into the black sidebar */
+    .sidebar-scroll {
+      scrollbar-width: thin;
+      scrollbar-color: rgb(255 255 255 / 0.18) transparent;
+    }
+
+    .sidebar-scroll::-webkit-scrollbar {
+      width: 4px;
+      height: 4px;
+    }
+
+    .sidebar-scroll::-webkit-scrollbar-thumb {
+      background-color: rgb(255 255 255 / 0.18);
+    }
+
+    .sidebar-scroll::-webkit-scrollbar-thumb:hover {
+      background-color: rgb(255 255 255 / 0.32);
     }
   }
 }

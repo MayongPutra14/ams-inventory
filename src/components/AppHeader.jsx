@@ -1,6 +1,13 @@
 import { useState } from "react";
 import { useLocation } from "react-router";
-import { ChevronDown, LogOut, Menu, PanelLeftClose, PanelLeftOpen, UserRound } from "lucide-react";
+import {
+  IconChevronDown,
+  IconLogOut,
+  IconMenu,
+  IconPanelLeftClose,
+  IconPanelLeftOpen,
+  IconUserRound,
+} from "@/components/icons";
 import { useAuth } from "@/context/AuthContext";
 import { getPageTitle } from "@/layout/appNavigation";
 import { Dropdown, DropdownContent, DropdownItem, DropdownTrigger } from "@/components/ui/Dropdown";
@@ -34,7 +41,7 @@ function AppHeader({ onMenuClick, collapsed, onToggleCollapse }) {
           aria-label="Buka menu navigasi"
           className="inline-flex h-9 w-9 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring md:hidden"
         >
-          <Menu className="h-5 w-5" aria-hidden="true" />
+          <IconMenu className="h-5 w-5" aria-hidden="true" />
         </button>
         <button
           type="button"
@@ -44,9 +51,9 @@ function AppHeader({ onMenuClick, collapsed, onToggleCollapse }) {
           className="hidden h-9 w-9 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring md:inline-flex"
         >
           {collapsed ? (
-            <PanelLeftOpen className="h-5 w-5" aria-hidden="true" />
+            <IconPanelLeftOpen className="h-5 w-5" aria-hidden="true" />
           ) : (
-            <PanelLeftClose className="h-5 w-5" aria-hidden="true" />
+            <IconPanelLeftClose className="h-5 w-5" aria-hidden="true" />
           )}
         </button>
 
@@ -63,7 +70,7 @@ function AppHeader({ onMenuClick, collapsed, onToggleCollapse }) {
               className="flex items-center gap-2 rounded-md px-2 py-1.5 transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
               <span className="flex h-8 w-8 items-center justify-center rounded-full bg-primary/10 text-primary">
-                <UserRound className="h-4 w-4" aria-hidden="true" />
+                <IconUserRound className="h-4 w-4" aria-hidden="true" />
               </span>
               <span className="hidden text-left sm:block">
                 <span className="block text-sm leading-tight font-medium text-foreground">{displayName}</span>
@@ -71,7 +78,7 @@ function AppHeader({ onMenuClick, collapsed, onToggleCollapse }) {
                   <span className="block text-xs leading-tight text-muted-foreground">{displayEmail}</span>
                 ) : null}
               </span>
-              <ChevronDown
+              <IconChevronDown
                 className={cn("h-4 w-4 text-muted-foreground transition-transform duration-150", accountOpen && "rotate-180")}
                 aria-hidden="true"
               />
@@ -89,7 +96,7 @@ function AppHeader({ onMenuClick, collapsed, onToggleCollapse }) {
                 setConfirmLogout(true);
               }}
             >
-              <LogOut className="h-4 w-4" aria-hidden="true" />
+              <IconLogOut className="h-4 w-4" aria-hidden="true" />
               Logout
             </DropdownItem>
           </DropdownContent>
