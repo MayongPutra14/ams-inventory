@@ -1,4 +1,4 @@
-import { CircleAlert } from "lucide-react";
+import { IconCircleAlert } from "@/components/icons";
 import { Button } from "./Button";
 import { cn } from "@/utils/cn";
 
@@ -12,7 +12,7 @@ export function ErrorState({ title = "Terjadi kesalahan", message, onRetry, clas
       role="alert"
       className={cn("flex flex-col items-center justify-center gap-2 px-4 py-10 text-center", className)}
     >
-      <CircleAlert className="h-8 w-8 text-destructive" aria-hidden="true" />
+      <IconCircleAlert className="h-8 w-8 text-destructive" aria-hidden="true" />
       <p className="text-sm font-medium text-foreground">{title}</p>
       {message ? <p className="max-w-sm text-sm text-muted-foreground">{message}</p> : null}
       {onRetry ? (

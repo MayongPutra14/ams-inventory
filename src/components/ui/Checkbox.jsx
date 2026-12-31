@@ -1,5 +1,5 @@
 import { forwardRef } from "react";
-import { Check } from "lucide-react";
+import { IconCheck } from "@/components/icons";
 import { cn } from "@/utils/cn";
 
 /** Shared checkbox: native input (keyboard operable) with custom indicator. `variant="dark"` for dark surfaces. */
@@ -21,7 +21,7 @@ export const Checkbox = forwardRef(function Checkbox({ className, checked, varia
         )}
         {...props}
       />
-      <Check
+      <IconCheck
         className="pointer-events-none absolute inset-0 m-auto h-3 w-3 text-primary-foreground opacity-0 peer-checked:opacity-100"
         aria-hidden="true"
       />

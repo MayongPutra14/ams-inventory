@@ -1,5 +1,5 @@
 import { forwardRef } from "react";
-import { LoaderCircle } from "lucide-react";
+import { IconLoaderCircle } from "@/components/icons";
 import { cn } from "@/utils/cn";
 
 const variantClasses = {
@@ -40,7 +40,7 @@ export const Button = forwardRef(function Button(
       )}
       {...props}
     >
-      {loading ? <LoaderCircle className="h-4 w-4 animate-spin" aria-hidden="true" /> : null}
+      {loading ? <IconLoaderCircle className="h-4 w-4 animate-spin" aria-hidden="true" /> : null}
       {children}
     </button>
   );

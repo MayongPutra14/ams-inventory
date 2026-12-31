@@ -128,28 +128,28 @@
 ## Phase 3 — Employee & Attendance Management
 
 ### 3.1 Routes, Feature Structure & Shared Feature Utilities — Mockup: Available (03employee-attendance)
-- [ ] Verify `/employees`, `/employees/:id`, and `/attendance` routes are registered under `AppLayout` before UI work; keep feature code under `src/pages/employee-attendance/`.
-- [ ] Refactor existing slices into feature-prefixed files: `Employees.jsx` → `EmployeeListPage.jsx`, `Attendance.jsx` → `AttendancePage.jsx`; split dialogs/tables into prefixed local components (e.g. `EmployeeFormDialog.jsx`, `EmployeeDetailDialog.jsx`, `EmployeeDeactivateDialog.jsx`, `AttendanceTable.jsx`).
-- [ ] Delete legacy `Employees.css` and `Attendance.css` imports; style with Tailwind v4 and shared primitives only.
-- [ ] Create feature hooks/services usage for employee/attendance loading and filters; create `attendanceUtils.js` for display formatting, period labels, and form helpers only (period ranges remain API-driven).
-- [ ] Remove local `initialEmployees` and lifted `attendance` state from the old layout; feature pages fetch from `employeeService.js` and `attendanceService.js`.
-- [ ] Ensure employee/attendance pages and tables use shared `Skeleton`, `EmptyState`, and `ErrorState` for loading, empty, and error results (including history and summary sections).
+- [x] Verify `/employees`, `/employees/:id`, and `/attendance` routes are registered under `AppLayout` before UI work; keep feature code under `src/pages/employee-attendance/`.
+- [x] Refactor existing slices into feature-prefixed files: `Employees.jsx` → `EmployeeListPage.jsx`, `Attendance.jsx` → `AttendancePage.jsx`; split dialogs/tables into prefixed local components (e.g. `EmployeeFormDialog.jsx`, `EmployeeDetailDialog.jsx`, `EmployeeDeactivateDialog.jsx`, `AttendanceTable.jsx`).
+- [x] Delete legacy `Employees.css` and `Attendance.css` imports; style with Tailwind v4 and shared primitives only.
+- [x] Create feature hooks/services usage for employee/attendance loading and filters; create `attendanceUtils.js` for display formatting, period labels, and form helpers only (period ranges remain API-driven).
+- [x] Remove local `initialEmployees` and lifted `attendance` state from the old layout; feature pages fetch from `employeeService.js` and `attendanceService.js`.
+- [x] Ensure employee/attendance pages and tables use shared `Skeleton`, `EmptyState`, and `ErrorState` for loading, empty, and error results (including history and summary sections).
 
 ### 3.2 Employee List — Refactor & Integrate — Mockup: Available (03employee-attendance/01employee)
-- [ ] **Refactor:** Match `01employee-data.html` — heading, search/filter controls, add button, data table, pagination/empty/loading/error states — using shared `DataTable`, `Pagination`, `Badge`, `Button`, and `Input` primitives.
-- [ ] **Refactor:** Display columns per PRD: Full Name, NIK, Position/Section, Division, Production Process, Employment Start Date, Status (Active/Inactive); support status filtering and deactivated employee visibility without deleting history.
-- [ ] **Refactor — Feedback states:** Use shared table `Skeleton` rows while loading, `EmptyState` with concise Indonesian copy and optional reset/add action when no employees match, and `ErrorState` with the API envelope message + retry action on request failure.
-- [ ] **Integrate:** Call `GET /api/v1/employees` with optional `page`, `limit`, `search`, `status`, `divisionId`, and `productionProcessId`; render `data.items` and `data.meta`; preserve query filters in the URL/state.
-- [ ] **Integrate:** Load filter options from `GET /api/v1/master-data/divisions` and `GET /api/v1/master-data/production-processes` (optionally with `divisionId`); handle `400` query validation errors.
+- [x] **Refactor:** Match `01employee-data.html` — heading, search/filter controls, add button, data table, pagination/empty/loading/error states — using shared `DataTable`, `Pagination`, `Badge`, `Button`, and `Input` primitives.
+- [x] **Refactor:** Display columns per PRD: Full Name, NIK, Position/Section, Division, Production Process, Employment Start Date, Status (Active/Inactive); support status filtering and deactivated employee visibility without deleting history.
+- [x] **Refactor — Feedback states:** Use shared table `Skeleton` rows while loading, `EmptyState` with concise Indonesian copy and optional reset/add action when no employees match, and `ErrorState` with the API envelope message + retry action on request failure.
+- [x] **Integrate:** Call `GET /api/v1/employees` with optional `page`, `limit`, `search`, `status`, `divisionId`, and `productionProcessId`; render `data.items` and `data.meta`; preserve query filters in the URL/state.
+- [x] **Integrate:** Load filter options from `GET /api/v1/master-data/divisions` and `GET /api/v1/master-data/production-processes` (optionally with `divisionId`); handle `400` query validation errors.
 
 ### 3.3 Employee Add / Detail / Edit / Deactivate — Refactor & Integrate — Mockup: Available (03employee-attendance/01employee)
-- [ ] **Refactor:** Refactor/build dialogs/pages matching `02employee-add-dialog.html`, `03employee-detail-dialog.html`, `04employee-edit-dialog.html`, and `05employee-modal-non-active.html`; reuse `Dialog`, `FormField`, `Select`, `Input`, `Badge`, and confirmation patterns with no per-dialog CSS.
-- [ ] **Refactor:** Detail view includes full profile, status badge, and tabs/sections for attendance history and production history (historical data remains accessible after deactivation).
-- [ ] **Refactor — Feedback states:** Use shared `Skeleton` for detail/history loading, `EmptyState` when attendance or production history is empty, and `ErrorState` (API envelope message + retry) when detail/history loading fails.
-- [ ] **Integrate Add:** Submit `POST /api/v1/employees` with `fullName`, optional `nik`/`positionSection`, `divisionId`, `productionProcessId`, `employmentStartDate`, and `status`; map `400` field errors inline and `409 DUPLICATE_DATA` (duplicate NIK) to the NIK field.
-- [ ] **Integrate Detail & History:** Load `GET /api/v1/employees/:id`; load attendance history via `GET /api/v1/employees/:id/attendance` (`dateFrom`, `dateTo`, `period`, `page`, `limit`) and production history via `GET /api/v1/employees/:id/production-history` (`dateFrom`, `dateTo`, `page`, `limit`); render documented item fields, including group contribution and `dailyContext`.
-- [ ] **Integrate Edit:** Submit full replace via `PUT /api/v1/employees/:id` with the same body shape; prefill existing values; preserve server-managed fields and handle `400`/`404`/`409` errors.
-- [ ] **Integrate Deactivate:** Submit `PATCH /api/v1/employees/:id/deactivate` with optional `{ reason }`; handle `409 CONFLICT` for already-inactive employees; keep historical records readable. Do not add a delete endpoint/action.
+- [x] **Refactor:** Refactor/build dialogs/pages matching `02employee-add-dialog.html`, `03employee-detail-dialog.html`, `04employee-edit-dialog.html`, and `05employee-modal-non-active.html`; reuse `Dialog`, `FormField`, `Select`, `Input`, `Badge`, and confirmation patterns with no per-dialog CSS.
+- [x] **Refactor:** Detail view includes full profile, status badge, and tabs/sections for attendance history and production history (historical data remains accessible after deactivation).
+- [x] **Refactor — Feedback states:** Use shared `Skeleton` for detail/history loading, `EmptyState` when attendance or production history is empty, and `ErrorState` (API envelope message + retry) when detail/history loading fails.
+- [x] **Integrate Add:** Submit `POST /api/v1/employees` with `fullName`, optional `nik`/`positionSection`, `divisionId`, `productionProcessId`, `employmentStartDate`, and `status`; map `400` field errors inline and `409 DUPLICATE_DATA` (duplicate NIK) to the NIK field.
+- [x] **Integrate Detail & History:** Load `GET /api/v1/employees/:id`; load attendance history via `GET /api/v1/employees/:id/attendance` (`dateFrom`, `dateTo`, `period`, `page`, `limit`) and production history via `GET /api/v1/employees/:id/production-history` (`dateFrom`, `dateTo`, `page`, `limit`); render documented item fields, including group contribution and `dailyContext`.
+- [x] **Integrate Edit:** Submit full replace via `PUT /api/v1/employees/:id` with the same body shape; prefill existing values; preserve server-managed fields and handle `400`/`404`/`409` errors.
+- [x] **Integrate Deactivate:** Submit `PATCH /api/v1/employees/:id/deactivate` with optional `{ reason }`; handle `409 CONFLICT` for already-inactive employees; keep historical records readable. Do not add a delete endpoint/action.
 
 ### 3.4 Daily Attendance & Summaries — Refactor & Integrate — Mockup: Available (03employee-attendance/02attendance)
 - [ ] **Refactor:** Match `01daily-attendance.html`, `02attendance-unsave.html`, and `03attendance-saved.html`: date selector, attendance table, status controls for `Hadir`, `Izin`, `Sakit`, `Alpa`, notes, summary totals, and clear unsaved/saved feedback.

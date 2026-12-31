@@ -1,4 +1,4 @@
-import { CircleAlert, Info, X } from "lucide-react";
+import { IconCircleAlert, IconInfo, IconX } from "@/components/icons";
 import { cn } from "@/utils/cn";
 
 const variantClasses = {
@@ -9,15 +9,15 @@ const variantClasses = {
 };
 
 const variantIcons = {
-  success: Info,
-  error: CircleAlert,
-  warning: CircleAlert,
-  info: Info,
+  success: IconInfo,
+  error: IconCircleAlert,
+  warning: IconCircleAlert,
+  info: IconInfo,
 };
 
 /** Brief non-blocking feedback message; pair color with icon + text. */
 export function Toast({ variant = "info", title, message, onClose, className }) {
-  const Icon = variantIcons[variant] ?? Info;
+  const Icon = variantIcons[variant] ?? IconInfo;
   return (
     <div
       role="status"
@@ -39,7 +39,7 @@ export function Toast({ variant = "info", title, message, onClose, className }) 
           aria-label="Tutup notifikasi"
           className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
         >
-          <X className="h-3.5 w-3.5" aria-hidden="true" />
+          <IconX className="h-3.5 w-3.5" aria-hidden="true" />
         </button>
       ) : null}
     </div>

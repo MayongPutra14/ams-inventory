@@ -4,6 +4,9 @@ import { ProtectedRoute, PublicRoute } from "./ProtectedRoute";
 import { NotFoundPage, RoutePlaceholderPage } from "./RoutePlaceholderPage";
 import { LoginPage } from "@/pages/login/LoginPage";
 import { DashboardPage } from "@/pages/dashboard/DashboardPage";
+import { EmployeeListPage } from "@/pages/employee-attendance/EmployeeListPage";
+import { EmployeeDetailPage } from "@/pages/employee-attendance/EmployeeDetailPage";
+import { AttendancePage } from "@/pages/employee-attendance/AttendancePage";
 
 const placeholder = (title, pending = false) => (
   <RoutePlaceholderPage title={title} pending={pending} />
@@ -32,9 +35,9 @@ export function AppRoutes() {
         }
       >
         <Route path="/dashboard" element={<DashboardPage />} />
-        <Route path="/employees" element={placeholder("Data Karyawan")} />
-        <Route path="/employees/:id" element={placeholder("Detail Karyawan")} />
-        <Route path="/attendance" element={placeholder("Absensi Harian")} />
+        <Route path="/employees" element={<EmployeeListPage />} />
+        <Route path="/employees/:id" element={<EmployeeDetailPage />} />
+        <Route path="/attendance" element={<AttendancePage />} />
 
         <Route path="/production/hourly" element={placeholder("Produksi Per Jam")} />
         <Route path="/production/hourly/new" element={placeholder("Tambah Produksi Per Jam")} />

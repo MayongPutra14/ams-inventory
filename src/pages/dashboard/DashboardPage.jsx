@@ -1,4 +1,4 @@
-import { Calendar, CircleAlert, Factory, UserCheck, Users } from "lucide-react";
+import { IconCalendar, IconCircleAlert, IconFactory, IconUserCheck, IconUsers } from "@/components/icons";
 import { useAuth } from "@/context/AuthContext";
 import { formatWibDate } from "@/utils/dateWib";
 import { CardSkeleton, Skeleton } from "@/components/ui/Skeleton";
@@ -59,7 +59,7 @@ export function DashboardPage() {
   const referenceDate = data?.asOfDate || date;
 
   return (
-    <div className="flex flex-col gap-6">
+    <div className="flex flex-col gap-8">
       {/* A. Welcome (mockup) */}
       <section aria-labelledby="dashboard-welcome-heading" className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
         <div className="flex flex-col gap-1">
@@ -71,7 +71,7 @@ export function DashboardPage() {
           </p>
         </div>
         <div className="inline-flex items-center gap-2 self-start rounded-md border border-border bg-surface px-3 py-2 sm:self-auto">
-          <Calendar className="h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
+          <IconCalendar className="h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
           <span className="text-xs font-medium text-text-primary tabular-nums">{formatWibDate(referenceDate)}</span>
         </div>
       </section>
@@ -120,13 +120,13 @@ export function DashboardPage() {
                 title="Total Karyawan Aktif"
                 value={formatDashboardNumber(employeeSummary?.totalActiveEmployees)}
                 description="Karyawan terdaftar"
-                icon={Users}
+                icon={IconUsers}
               />
               <DashboardSummaryCard
                 title="Kehadiran Hari Ini"
                 value={formatDashboardNumber(employeeSummary?.presentToday)}
                 description={`dari ${formatDashboardNumber(employeeSummary?.totalActiveEmployees)} karyawan aktif`}
-                icon={UserCheck}
+                icon={IconUserCheck}
                 iconClassName="bg-green-50 text-green-700"
                 badge={
                   <Badge variant="success" role="status">
@@ -138,13 +138,13 @@ export function DashboardPage() {
                 title="Total Produksi Hari Ini"
                 value={`${formatDashboardNumber(productionSummary?.totalProductionToday)} pcs`}
                 description="Akumulasi produksi pada tanggal acuan"
-                icon={Factory}
+                icon={IconFactory}
               />
               <DashboardSummaryCard
                 title="Total NG Hari Ini"
                 value={`${formatDashboardNumber(productionSummary?.totalNgToday)} pcs`}
                 description="Produk NG pada tanggal acuan"
-                icon={CircleAlert}
+                icon={IconCircleAlert}
                 iconClassName="bg-red-50 text-red-600"
               />
             </div>

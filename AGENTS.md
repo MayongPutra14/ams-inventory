@@ -60,7 +60,7 @@ Use the following `src/` structure strictly. Global/shared code lives at `src/` 
 - `src/components/ui/` — Reusable headless/presentational primitives (Button, Input, Select, Badge, Card, Dialog, DataTable/Table wrapper, Pagination, Skeleton, EmptyState, ErrorState, Toast).
 - `src/components/form/` — Reusable form wrappers integrated with `react-hook-form` + `zod` (FormField, Label, ErrorMessage, etc.).
 - `src/context/` — Global state/context (e.g., `AuthContext.jsx`).
-- `src/services/` — API client (`apiClient.js`) and per-module API functions strictly matching `docs/integrations/api-documentation-v1.md` (do NOT create a `src/data/` folder or call `axios` directly inside UI components).
+- `src/services/` — API client (`apiClient.js`) and per-module API functions strictly matching `docs/integration/api-documentation-v1.md` (do NOT create a `src/data/` folder or call `axios` directly inside UI components).
 - `src/routes/` — Routing configuration and auth guards (e.g., `ProtectedRoute.jsx`).
 - `src/hooks/` — Reusable global custom hooks.
 - `src/layout/` — App shell (`AppLayout.jsx`: fixed/rail/drawer Sidebar + Header).
@@ -72,7 +72,7 @@ Use the following `src/` structure strictly. Global/shared code lives at `src/` 
 - **No CSS files except `src/index.css`:** Delete all per-page/per-component `.css` files and any legacy `styles/` folder during refactoring. Use **Tailwind CSS v4** utility classes and semantic design tokens derived from `docs/DESIGN.md` inside `src/index.css`.
 - **Check Before Create (Reuse-First):** ALWAYS inspect `src/components/ui/`, `src/components/form/`, `src/hooks/`, `src/services/`, and `src/utils/` first. Reuse or extend existing reusable components (especially Forms and Tables) before creating new ones.
 - **Feature-Prefixed Naming:** Every file inside a feature folder MUST include the feature name in PascalCase for components/pages (e.g., `LoginPage.jsx`, `LoginForm.jsx`, `EmployeeListPage.jsx`, `EmployeeFormDialog.jsx`) and camelCase for hooks/helpers (e.g., `useLogin.js`, `employeeUtils.js`).
-- **API Source of Truth:** Backend is already deployed and documented at `docs/integrations/api-documentation-v1.md`. Follow its exact endpoints, Bearer auth, `camelCase` JSON keys, `{ status, message, data }` envelope, and Indonesian error handling.
+- **API Source of Truth:** Backend is already deployed and documented at `docs/integration/api-documentation-v1.md`. Follow its exact endpoints, Bearer auth, `camelCase` JSON keys, `{ status, message, data }` envelope, and Indonesian error handling.
 
 ## HTML Mockup Alignment Rules
 

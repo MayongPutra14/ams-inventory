@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { X } from "lucide-react";
+import { IconX } from "@/components/icons";
 import { cn } from "@/utils/cn";
 
 function useEscapeKey(active, onEscape) {
@@ -14,7 +14,7 @@ function useEscapeKey(active, onEscape) {
 }
 
 /** Controlled dialog: renders overlay + panel only while `open` is true. */
-export function Dialog({ open, onOpenChange, children }) {
+export function Dialog({ open, onOpenChange, children, panelClassName }) {
   useEscapeKey(open, () => onOpenChange?.(false));
 
   if (!open) return null;
@@ -32,7 +32,7 @@ export function Dialog({ open, onOpenChange, children }) {
       <div
         role="dialog"
         aria-modal="true"
-        className="relative flex max-h-[90vh] w-full max-w-lg flex-col overflow-hidden rounded-lg border border-border bg-popover text-popover-foreground shadow-popover"
+        className={cn("relative flex max-h-[90vh] w-full max-w-lg flex-col overflow-hidden rounded-lg border border-border bg-popover text-popover-foreground shadow-popover", panelClassName)}
       >
         {typeof children === "function" ? children({ close }) : children}
       </div>
@@ -51,7 +51,7 @@ export function DialogHeader({ className, children, onClose }) {
           aria-label="Tutup"
           className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
         >
-          <X className="h-4 w-4" aria-hidden="true" />
+          <IconX className="h-4 w-4" aria-hidden="true" />
         </button>
       ) : null}
     </div>

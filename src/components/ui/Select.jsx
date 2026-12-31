@@ -1,5 +1,5 @@
 import { forwardRef } from "react";
-import { ChevronDown } from "lucide-react";
+import { IconChevronDown } from "@/components/icons";
 import { cn } from "@/utils/cn";
 
 /** Shared native select, visually aligned with Input (touch-friendly height). */
@@ -20,7 +20,7 @@ export const Select = forwardRef(function Select({ className, invalid, children,
       >
         {children}
       </select>
-      <ChevronDown
+      <IconChevronDown
         className="pointer-events-none absolute top-1/2 right-3 h-4 w-4 -translate-y-1/2 text-muted-foreground"
         aria-hidden="true"
       />

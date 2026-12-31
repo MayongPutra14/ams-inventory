@@ -1,4 +1,4 @@
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { IconChevronLeft, IconChevronRight } from "@/components/icons";
 import { cn } from "@/utils/cn";
 
 /**
@@ -27,7 +27,7 @@ export function Pagination({ meta, onPageChange, disabled = false, className }) 
         onClick={() => onPageChange?.(page - 1)}
         aria-label="Halaman sebelumnya"
       >
-        <ChevronLeft className="h-4 w-4" aria-hidden="true" />
+        <IconChevronLeft className="h-4 w-4" aria-hidden="true" />
         <span className="hidden sm:inline">Sebelumnya</span>
       </button>
       {pages.map((current) => (
@@ -51,7 +51,7 @@ export function Pagination({ meta, onPageChange, disabled = false, className }) 
         aria-label="Halaman berikutnya"
       >
         <span className="hidden sm:inline">Berikutnya</span>
-        <ChevronRight className="h-4 w-4" aria-hidden="true" />
+        <IconChevronRight className="h-4 w-4" aria-hidden="true" />
       </button>
     </nav>
   );
