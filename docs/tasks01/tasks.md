@@ -111,17 +111,17 @@
 ## Phase 2 — Dashboard
 
 ### 2.1 Refactor Dashboard UI — Mockup: Available (02dashboard)
-- [ ] Rename/refactor `src/pages/dashboard/Dashboard.jsx` into `DashboardPage.jsx`; delete/stop importing `Dashboard.css`; convert the layout to Tailwind v4 and semantic tokens.
-- [ ] Build `DashboardPage` matching `docs/02dashboard/pt_ams_dashboard.html` with responsive layout and shared `Card`, `Badge`, `Skeleton`, `EmptyState`, and `ErrorState` primitives.
-- [ ] Remove employee/attendance props and hard-coded values from the old layout-driven dashboard; read all summary values from the dashboard service hook.
-- [ ] Keep summary sections: employee summary cards (total active employees, employees present today); production summary cards (total production today, total NG today, Manual monthly target achievement, Setting Inner monthly target achievement — separate); inventory summary cards (total FG stock, total Material stock, incoming goods summary, outgoing goods summary).
-- [ ] Build the production chart with `recharts`: daily production series from `productionChart` (`productionDate`, `totalProduction`, `totalNg`), responsive container, accessible legend/tooltips, loading/empty/error states.
-- [ ] Implement shared feedback states for every dashboard card group/section and chart: `Skeleton` while loading (card skeleton for summaries, chart/table skeleton for the chart), `EmptyState` when a section has no data (e.g. no finalized production), and `ErrorState` with the API envelope message and retry action.
+- [x] Rename/refactor `src/pages/dashboard/Dashboard.jsx` into `DashboardPage.jsx`; delete/stop importing `Dashboard.css`; convert the layout to Tailwind v4 and semantic tokens.
+- [x] Build `DashboardPage` matching `docs/02dashboard/pt_ams_dashboard.html` with responsive layout and shared `Card`, `Badge`, `Skeleton`, `EmptyState`, and `ErrorState` primitives.
+- [x] Remove employee/attendance props and hard-coded values from the old layout-driven dashboard; read all summary values from the dashboard service hook.
+- [x] Keep summary sections: employee summary cards (total active employees, employees present today); production summary cards (total production today, total NG today, Manual monthly target achievement, Setting Inner monthly target achievement — separate); inventory summary cards (total FG stock, total Material stock, incoming goods summary, outgoing goods summary).
+- [x] Build the production chart with `recharts`: daily production series from `productionChart` (`productionDate`, `totalProduction`, `totalNg`), responsive container, accessible legend/tooltips, loading/empty/error states.
+- [x] Implement shared feedback states for every dashboard card group/section and chart: `Skeleton` while loading (card skeleton for summaries, chart/table skeleton for the chart), `EmptyState` when a section has no data (e.g. no finalized production), and `ErrorState` with the API envelope message and retry action.
 
 ### 2.2 Dashboard Backend Integration — Mockup: Available (02dashboard)
-- [ ] Integrate `GET /api/v1/dashboard` through `dashboardService.js` with optional `date` (`YYYY-MM-DD`) and `chartDays` (`1`–`30`) query parameters; render `asOfDate` as the reference date.
-- [ ] Map `employeeSummary`, `productionSummary` (`manualTargetAchievement`, `settingInnerTargetAchievement`), `inventorySummary` (`incomingGoodsSummary`, `outgoingGoodsSummary`), and `productionChart` exactly as returned; do not recalculate official totals/targets in the browser.
-- [ ] Handle `400 VALIDATION_ERROR` for invalid `date`/`chartDays` (including `data.errors`), loading with skeleton components, empty chart/no-data with `EmptyState`, and retryable network/server errors with `ErrorState`.
+- [x] Integrate `GET /api/v1/dashboard` through `dashboardService.js` with optional `date` (`YYYY-MM-DD`) and `chartDays` (`1`–`30`) query parameters; render `asOfDate` as the reference date.
+- [x] Map `employeeSummary`, `productionSummary` (`manualTargetAchievement`, `settingInnerTargetAchievement`), `inventorySummary` (`incomingGoodsSummary`, `outgoingGoodsSummary`), and `productionChart` exactly as returned; do not recalculate official totals/targets in the browser.
+- [x] Handle `400 VALIDATION_ERROR` for invalid `date`/`chartDays` (including `data.errors`), loading with skeleton components, empty chart/no-data with `EmptyState`, and retryable network/server errors with `ErrorState`.
 
 ---
 

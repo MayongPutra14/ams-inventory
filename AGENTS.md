@@ -73,3 +73,9 @@ Use the following `src/` structure strictly. Global/shared code lives at `src/` 
 - **Check Before Create (Reuse-First):** ALWAYS inspect `src/components/ui/`, `src/components/form/`, `src/hooks/`, `src/services/`, and `src/utils/` first. Reuse or extend existing reusable components (especially Forms and Tables) before creating new ones.
 - **Feature-Prefixed Naming:** Every file inside a feature folder MUST include the feature name in PascalCase for components/pages (e.g., `LoginPage.jsx`, `LoginForm.jsx`, `EmployeeListPage.jsx`, `EmployeeFormDialog.jsx`) and camelCase for hooks/helpers (e.g., `useLogin.js`, `employeeUtils.js`).
 - **API Source of Truth:** Backend is already deployed and documented at `docs/integrations/api-documentation-v1.md`. Follow its exact endpoints, Bearer auth, `camelCase` JSON keys, `{ status, message, data }` envelope, and Indonesian error handling.
+
+## HTML Mockup Alignment Rules
+
+- Whenever building or refactoring a UI screen, modal, or dialog with an available HTML mockup under `docs/`, inspect the exact corresponding `.html` file(s) FIRST as the visual blueprint (layout hierarchy, sections, table columns, form fields, modal structure, labels, and Indonesian copy).
+- **Translate, do not copy-paste raw HTML/CSS:** Rebuild the layout using our existing React primitives (`src/components/ui/`, `src/components/form/`), layout wrappers (`AppLayout`, `PageContainer`, `PageHeading`, `SectionHeader`, `FilterBar`), and Tailwind CSS v4 semantic tokens in `src/index.css`.
+- If a mockup uses an external CDN font/icon or inline CSS, replace it with local Poppins, `lucide-react`, and existing `@theme` tokens.

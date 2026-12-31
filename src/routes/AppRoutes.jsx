@@ -3,6 +3,7 @@ import AppLayout from "@/layout/AppLayout";
 import { ProtectedRoute, PublicRoute } from "./ProtectedRoute";
 import { NotFoundPage, RoutePlaceholderPage } from "./RoutePlaceholderPage";
 import { LoginPage } from "@/pages/login/LoginPage";
+import { DashboardPage } from "@/pages/dashboard/DashboardPage";
 
 const placeholder = (title, pending = false) => (
   <RoutePlaceholderPage title={title} pending={pending} />
@@ -30,7 +31,7 @@ export function AppRoutes() {
           </ProtectedRoute>
         }
       >
-        <Route path="/dashboard" element={placeholder("Dashboard")} />
+        <Route path="/dashboard" element={<DashboardPage />} />
         <Route path="/employees" element={placeholder("Data Karyawan")} />
         <Route path="/employees/:id" element={placeholder("Detail Karyawan")} />
         <Route path="/attendance" element={placeholder("Absensi Harian")} />
